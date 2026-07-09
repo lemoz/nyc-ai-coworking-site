@@ -3,186 +3,34 @@
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <title>NYC AI Co-working</title>
+    <meta name="robots" content="noindex,nofollow" />
+    <meta name="description" content="NYC AI Co-working has moved to its current event and approved builder site." />
+    <meta http-equiv="refresh" content="1;url=https://nyc-ai-coworking-bp4.pages.dev/" />
+    <link rel="canonical" href="https://nyc-ai-coworking-bp4.pages.dev/" />
+    <title>NYC AI Co-working has moved</title>
     <link rel="stylesheet" href="styles.css" />
     <script defer src="app.js"></script>
   </head>
   <body>
-    <header class="topbar">
-      <a class="brand" href="#top" aria-label="NYC AI Co-working home">
-        <span class="brand-mark" aria-hidden="true">AI</span>
-        <span class="brand-text">
-          <strong>NYC AI Co-working</strong>
-          <small>An AI-enabled co-working network</small>
-        </span>
-      </a>
-      <nav class="nav" aria-label="Primary">
-        <a href="#atlas">Atlas</a>
-        <a href="#projects">Demos</a>
-        <a href="#live">Planned</a>
-        <a class="nav-cta" href="#meetup">RSVP</a>
-      </nav>
-    </header>
-
-    <main id="top">
-      <section class="hero" id="atlas" aria-labelledby="hero-title">
-        <div class="hero-copy">
-          <p class="eyebrow"><span class="pulse" aria-hidden="true"></span>NYC meetup active &middot; live layer planned</p>
-          <h1 id="hero-title">Build faster with NYC's AI builders.</h1>
-          <p class="lede">
-            Bring what you are building, work alongside other AI builders, demo when ready,
-            and leave with sharper feedback or a useful intro.
-          </p>
-          <div class="hero-actions">
-            <a class="btn btn-primary" href="#meetup">RSVP next meetup</a>
-          </div>
-          <div class="hero-demo-row" aria-label="Featured demo slate">
-            <a class="demo-row-title" href="#projects">Demo slate</a>
-            <button type="button" data-select="imposter-artist">Imposter Artist</button>
-            <button type="button" data-select="got2eat">Got2Eat</button>
-            <button type="button" data-select="rem">Rem</button>
-          </div>
-          <div class="hero-event" aria-label="Next meetup summary">
-            <strong>Next NYC meetup</strong>
-            <span>Monthly co-working + demos. Details in RSVP.</span>
-            <small>Profiles are opt-in. Demo people approve public details before launch.</small>
-          </div>
-        </div>
-
-        <div class="atlas" aria-label="Interactive network atlas">
-          <div class="atlas-head">
-            <div class="atlas-title">
-              <p class="eyebrow">Network atlas</p>
-              <h2>Tap nodes to see builders, projects, asks, and intro paths.</h2>
-              <p class="atlas-hint">New York is active. Shenzhen and live co-working are planned future nodes.</p>
-            </div>
-            <div class="atlas-controls">
-              <label class="search">
-                <span class="sr-only">Search the graph</span>
-                <input id="searchInput" type="search" placeholder="Search graph" autocomplete="off" />
-              </label>
-              <div class="modes" role="group" aria-label="View mode">
-                <button class="mode is-active" type="button" data-mode="all">All</button>
-                <button class="mode" type="button" data-mode="projects">Projects</button>
-                <button class="mode" type="button" data-mode="people">People</button>
-              </div>
-              <div class="graph-tools" role="group" aria-label="Map controls">
-                <button type="button" data-graph-zoom="0.82" title="Zoom in" aria-label="Zoom in">+</button>
-                <button type="button" data-graph-zoom="1.22" title="Zoom out" aria-label="Zoom out">-</button>
-                <button type="button" data-graph-focus title="Center selected node">Center</button>
-                <button type="button" data-graph-reset title="Reset map">Reset</button>
-              </div>
-            </div>
-          </div>
-
-          <div class="map-stage">
-            <svg id="networkGraph" viewBox="0 0 1200 760" role="img" aria-label="Interactive map of NYC AI Co-working people, projects, asks, and meetup surfaces"></svg>
-            <aside class="profile-panel" id="profilePanel" aria-live="polite">
-              <p class="eyebrow">Selected node</p>
-              <h2>Choose a node</h2>
-              <p>Select any person, project, ask, or meetup surface in the atlas to see its profile and how it connects.</p>
-            </aside>
-            <div class="legend" aria-label="Graph legend">
-              <span><i class="dot dot-person"></i>Person</span>
-              <span><i class="dot dot-project"></i>Project</span>
-              <span><i class="dot dot-ask"></i>Ask</span>
-              <span><i class="dot dot-meetup"></i>Meetup</span>
-              <span><i class="dot dot-future"></i>Future node</span>
-            </div>
-          </div>
-        </div>
-      </section>
-
-      <section class="trust-strip" aria-label="What happens at NYC AI Co-working">
-        <div>
-          <strong>Monthly in NYC</strong>
-          <span>Co-working, demos, feedback, and useful intros.</span>
-        </div>
-        <div>
-          <strong>Demo slate</strong>
-          <span>Imposter Artist, Got2Eat, Rem, Grantsville, and alternates.</span>
-        </div>
-        <div>
-          <strong>Opt-in profiles</strong>
-          <span>Builders choose what is visible before anything public ships.</span>
-        </div>
-        <div>
-          <strong>Network follow-up</strong>
-          <span>Projects connect to asks, clips, feedback, and specific next moves.</span>
-        </div>
-      </section>
-
-      <section id="projects" class="band" aria-labelledby="projects-title">
-        <div class="band-intro row">
-          <div>
-            <p class="eyebrow">Demos and projects</p>
-            <h2 id="projects-title">Projects worth tracking</h2>
-          </div>
-          <div id="filterChips" class="filter-chips"></div>
-        </div>
-        <div id="projectGrid" class="project-grid"></div>
-      </section>
-
-      <section class="paths-section" aria-label="Connection paths">
-        <div class="paths">
-          <p class="eyebrow">Connection paths</p>
-          <h3>Trace how the network creates value</h3>
-          <div id="pathPrompts" class="path-prompts" aria-label="Connection prompts"></div>
-          <div id="activePath" class="active-path" aria-live="polite"></div>
-        </div>
-      </section>
-
-      <section id="people" class="band split" aria-labelledby="people-title">
-        <div>
-          <div class="band-intro">
-            <p class="eyebrow">Opt-in builder profiles</p>
-            <h2 id="people-title">Who shows up</h2>
-          </div>
-          <div id="peopleGrid" class="people-grid"></div>
-        </div>
-        <aside class="pipeline">
-          <p class="eyebrow">Demo slate</p>
-          <h3>Operating buckets</h3>
-          <div id="pipelineColumns" class="pipeline-columns"></div>
-        </aside>
-      </section>
-
-      <section id="live" class="band" aria-labelledby="live-title">
-        <div class="band-intro">
-          <p class="eyebrow">Planned live co-working layer</p>
-          <h2 id="live-title">Online should mean co-working, not surveillance.</h2>
-          <p>
-            A planned member mode where builders can enter the network remotely, share a
-            lightweight session context, and get useful help while they are actually working.
-          </p>
-        </div>
-        <div class="cards-4">
-          <article class="feature"><span class="num">01</span><h3>Live work session</h3><p>Mark yourself active, note what you are working on, and optionally share a short session note.</p></article>
-          <article class="feature"><span class="num">02</span><h3>Context, not intrusion</h3><p>The useful unit is current project, blocker, and ask. Presence stays opt-in and private by default.</p></article>
-          <article class="feature"><span class="num">03</span><h3>Mid-work intros</h3><p>When two active builders overlap on projects or asks, the system can suggest a low-friction intro.</p></article>
-          <article class="feature"><span class="num">04</span><h3>Profile approval</h3><p>Public profiles start with demo people, then this month's builders, each confirmed by email first.</p></article>
-        </div>
-      </section>
-
-      <section id="meetup" class="band cta-band" aria-labelledby="meetup-title">
-        <div class="band-intro">
-          <p class="eyebrow">RSVP next meetup</p>
-          <h2 id="meetup-title">The event is the spike. The network is the product.</h2>
-          <p>
-            RSVP for the next NYC room, submit a demo interest, or opt into a builder profile.
-            Public profile and demo details are confirmed by each builder before publishing.
-          </p>
-          <div class="rsvp-actions">
-            <a class="btn btn-primary" href="#top">RSVP next meetup</a>
-            <a class="btn btn-secondary" href="#projects">Submit demo interest</a>
-            <a class="btn btn-ghost" href="#people">Opt into profile</a>
-          </div>
-        </div>
-        <div class="cards-4">
-          <article class="feature"><span class="num">01</span><h3>Project context</h3><p>Stage, demo status, links, desired feedback, and media permission.</p></article>
-          <article class="feature"><span class="num">02</span><h3>Current blocker</h3><p>Users, intros, cofounders, GTM, funding, venue, or product feedback.</p></article>
-          <article class="feature"><span class="num">03</span><h3>Follow-up path</h3><p>Attendance history, last touch, and the next concrete follow-up.</p></article>
-          <article class="feature"><span class="num">04</span><h3>Network value</h3><p>The real connection path between a person, project, ask, and next intro.</p></article>
+    <main>
+      <img
+        class="backdrop"
+        src="https://nyc-ai-coworking-bp4.pages.dev/media/brian-cheng-poster.jpg"
+        alt="A builder presenting at NYC AI Co-working"
+      />
+      <div class="shade" aria-hidden="true"></div>
+      <header>
+        <a class="brand" href="https://nyc-ai-coworking-bp4.pages.dev/">
+          <span aria-hidden="true">NYC</span>
+          <strong>AI Co-working</strong>
+        </a>
+      </header>
+      <section>
+        <p>Current event and approved builder stories</p>
+        <h1>The builder room has moved.</h1>
+        <div class="actions">
+          <a class="primary" href="https://nyc-ai-coworking-bp4.pages.dev/">Open the current site</a>
+          <a href="https://luma.com/1zd6999o">RSVP for July 30</a>
         </div>
       </section>
     </main>
